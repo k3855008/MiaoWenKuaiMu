@@ -1,6 +1,5 @@
-from concurrent.futures import ThreadPoolExecutor
-
 import os
+from concurrent.futures import ThreadPoolExecutor
 
 from PyQt5.QtCore import Qt, QThread, QTimer, QUrl, pyqtSignal
 from PyQt5.QtGui import QDesktopServices
@@ -43,7 +42,6 @@ from videocaptioner.core.llm.check_llm import check_llm_connection, get_availabl
 from videocaptioner.core.llm.client import configure_llm, is_local_base_url
 from videocaptioner.core.translate.baidu_translator import BaiduTranslator
 from videocaptioner.core.translate.base import SubtitleProcessData
-from videocaptioner.ui.components.MySettingCard import RangeSpinBoxSettingCard
 from videocaptioner.core.translate.bing_translator import BingTranslator
 from videocaptioner.core.translate.deeplx_translator import DeepLXTranslator
 from videocaptioner.core.translate.google_translator import GoogleTranslator
@@ -52,9 +50,10 @@ from videocaptioner.core.translate.tencent_translator import TencentTranslator
 from videocaptioner.core.utils.cache import clear_all_caches, disable_cache, enable_cache
 from videocaptioner.ui.common.config import cfg
 from videocaptioner.ui.common.signal_bus import signalBus
-from videocaptioner.ui.components.SpinBoxSettingCard import DoubleSpinBoxSettingCard
 from videocaptioner.ui.components.EditComboBoxSettingCard import EditComboBoxSettingCard
 from videocaptioner.ui.components.LineEditSettingCard import LineEditSettingCard
+from videocaptioner.ui.components.MySettingCard import RangeSpinBoxSettingCard
+from videocaptioner.ui.components.SpinBoxSettingCard import DoubleSpinBoxSettingCard
 
 
 class SettingInterface(ScrollArea):

@@ -6,9 +6,7 @@ from typing import Any, Dict, List, Tuple
 
 from ..agent_loop import BaseAgentLoop
 from ..constants import TEMPERATURE_SPLIT
-from ..llm import call_llm
 from ..prompts import get_prompt
-from ..utils.json_utils import extract_json
 from ..utils.logger import setup_logger
 from ..utils.text_utils import count_words, is_mainly_cjk
 

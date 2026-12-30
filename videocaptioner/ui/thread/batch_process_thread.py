@@ -8,6 +8,7 @@ from typing import Dict, Optional
 from PyQt5.QtCore import QThread, pyqtSignal
 
 from videocaptioner.core.constants import (
+    PROGRESS_WEIGHT_SUBTITLE_THIRD,
     PROGRESS_WEIGHT_SYNTHESIS_THIRD,
     PROGRESS_WEIGHT_TRANSCRIBE_HALF,
     PROGRESS_WEIGHT_TRANSCRIBE_THIRD,

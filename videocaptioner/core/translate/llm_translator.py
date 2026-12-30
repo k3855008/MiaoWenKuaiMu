@@ -5,8 +5,6 @@ import hashlib
 import json
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-import json_repair
-
 from videocaptioner.core.agent_loop import BaseAgentLoop
 from videocaptioner.core.constants import (
     CJK_RATIO_THRESHOLD,
@@ -19,7 +17,12 @@ from videocaptioner.core.constants import (
 from videocaptioner.core.llm import call_llm
 from videocaptioner.core.prompts import get_prompt
 from videocaptioner.core.translate.base import BaseTranslator, SubtitleProcessData, logger
-from videocaptioner.core.translate.types import TargetLanguage, get_riva_lang_pair, RIVA_LANG_PAIR_MAP, is_riva_model
+from videocaptioner.core.translate.types import (
+    RIVA_LANG_PAIR_MAP,
+    TargetLanguage,
+    get_riva_lang_pair,
+    is_riva_model,
+)
 from videocaptioner.core.utils.cache import generate_cache_key
 from videocaptioner.core.utils.json_utils import extract_json
 from videocaptioner.core.utils.text_utils import strip_unbalanced_quotes

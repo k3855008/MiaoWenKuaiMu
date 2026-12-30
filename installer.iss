@@ -11,7 +11,7 @@
 #define MyAppNameEn    "MiaoWenKuaiMu"
 #define MyAppVersion   "1.4.2"
 #define MyAppPublisher "妙文快幕"
-#define MyAppURL       "https://github.com/WEIFENG2333/VideoCaptioner"
+#define MyAppURL       "https://github.com/k3855008/MiaoWenKuaiMu"
 #define MyAppExeName   "MiaoWenKuaiMu.exe"
 
 [Setup]
@@ -57,6 +57,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "dist\{#MyAppNameEn}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; GPL-3.0 合规：把完整许可文本随附到安装目录
 Source: "LICENSE"; DestDir: "{app}"; Flags: ignoreversion
+; GPL-3.0 合规：上游署名 + 修改声明 + 授权模块源码索取方式
+Source: "NOTICE.md"; DestDir: "{app}"; Flags: ignoreversion
 ; 注意：不删除用户在 AppData 下的配置/模型，卸载只清理安装目录
 
 [Icons]

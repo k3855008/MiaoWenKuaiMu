@@ -22,11 +22,16 @@ from qfluentwidgets import FluentIcon as FIF
 from videocaptioner.config import ASSETS_PATH, SUBTITLE_STYLE_PATH
 from videocaptioner.core.constant import INFOBAR_DURATION_SUCCESS, INFOBAR_DURATION_WARNING
 from videocaptioner.core.entities import SubtitleLayoutEnum, SubtitleRenderModeEnum
-from videocaptioner.core.subtitle import get_builtin_fonts, get_system_fonts, render_ass_preview, render_preview
+from videocaptioner.core.subtitle import (
+    get_builtin_fonts,
+    get_system_fonts,
+    render_ass_preview,
+    render_preview,
+)
 from videocaptioner.core.subtitle.style_manager import StyleMode
 from videocaptioner.core.subtitle.styles import RoundedBgStyle
-from videocaptioner.core.utils.platform_utils import open_folder
 from videocaptioner.core.utils.logger import setup_logger
+from videocaptioner.core.utils.platform_utils import open_folder
 from videocaptioner.ui.common.config import cfg
 from videocaptioner.ui.common.signal_bus import signalBus
 

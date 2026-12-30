@@ -2,8 +2,8 @@
 
 from typing import Callable, Optional
 
-from videocaptioner.core.translate.base import BaseTranslator
 from videocaptioner.core.translate.baidu_translator import BaiduTranslator
+from videocaptioner.core.translate.base import BaseTranslator
 from videocaptioner.core.translate.bing_translator import BingTranslator
 from videocaptioner.core.translate.deeplx_translator import DeepLXTranslator
 from videocaptioner.core.translate.google_translator import GoogleTranslator

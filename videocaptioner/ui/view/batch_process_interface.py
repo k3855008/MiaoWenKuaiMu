@@ -29,6 +29,7 @@ from qfluentwidgets import (
     FluentIcon as FIF,
 )
 
+from videocaptioner.config import CACHE_PATH
 from videocaptioner.core.constant import (
     INFOBAR_DURATION_INFO,
     INFOBAR_DURATION_SUCCESS,
@@ -42,7 +43,6 @@ from videocaptioner.core.entities import (
     SupportedVideoFormats,
 )
 from videocaptioner.core.utils.platform_utils import open_folder
-from videocaptioner.config import CACHE_PATH
 from videocaptioner.ui.thread.batch_process_thread import (
     BatchProcessThread,
     BatchTask,
@@ -656,10 +656,23 @@ class BatchProcessInterface(QWidget):
         self._refresh_pause_btn()
 
     def start_task(self, file_path: str):
-        # 激活守卫：免费版按文件数计次，次数用尽时弹购买提示
-        from videocaptioner.ui.components.activation_dialog import ensure_task_allowed
+        # 激活守卫：免费版按文件数计次。与批量入口保持一致：先入队、后扣次，
+        # 重复任务被拒不消耗免费次数
+        from videocaptioner.core.activation import (
+            FREE_DAILY_USES,
+            consume_uses,
+            task_quota,
+        )
+        from videocaptioner.ui.components.activation_dialog import show_purchase_dialog
 
-        if not ensure_task_allowed(self.window()):
+        quota = task_quota()
+        if quota is not None and quota <= 0:
+            show_purchase_dialog(
+                self.window(),
+                "今日次数已用完",
+                f"免费版每天可处理 {FREE_DAILY_USES} 个视频文件，明天自动重置。\n"
+                "购买激活码后不限次数、无限使用。",
+            )
             return
 
         # 显示开始处理的提示
@@ -684,6 +697,10 @@ class BatchProcessInterface(QWidget):
                 parent=self,
             )
             return
+
+        # 入队成功才扣次
+        if quota is not None:
+            consume_uses(1)
         self._refresh_pause_btn()
 
     def cancel_task(self, file_path: str):

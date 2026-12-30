@@ -23,7 +23,6 @@ from qfluentwidgets import (
     CommandBar,
     InfoBar,
     InfoBarPosition,
-    isDarkTheme,
     MessageBoxBase,
     PrimaryPushButton,
     ProgressBar,
@@ -32,6 +31,7 @@ from qfluentwidgets import (
     TableView,
     TextEdit,
     TransparentDropDownPushButton,
+    isDarkTheme,
 )
 from qfluentwidgets import FluentIcon as FIF
 

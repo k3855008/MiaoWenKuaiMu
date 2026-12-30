@@ -41,7 +41,6 @@ from videocaptioner.core.constant import (
 )
 from videocaptioner.core.entities import (
     SupportedAudioFormats,
-    SupportedSubtitleFormats,
     SupportedVideoFormats,
     TranscribeModelEnum,
     TranscribeTask,

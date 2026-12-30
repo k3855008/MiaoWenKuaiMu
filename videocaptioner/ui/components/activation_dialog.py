@@ -1,5 +1,6 @@
 """激活对话框 — 查看激活状态、复制机器码、输入激活码、跳转购买页"""
 
+import threading
 import webbrowser
 
 from PyQt5.QtCore import Qt, QTimer
@@ -17,8 +18,9 @@ from qfluentwidgets import FluentIcon as FIF
 
 from videocaptioner.core.activation import (
     FREE_DAILY_USES,
-    ActivationStatus,
     WEBSITE_URL,
+    ActivationInfo,
+    ActivationStatus,
     activate,
     check_activation,
     consume_uses,
@@ -50,6 +52,11 @@ class ActivationDialog(MessageBoxBase):
         self.cancelButton.setText("关闭")
         self._validator = None
         self._poll_timer = None
+        # 激活请求在后台线程执行（含最长 5 秒在线验证），以下状态供轮询回 UI
+        self._activating = False
+        self._activate_done = False
+        self._activate_result = None
+        self._activate_timer = None
         self._refresh_status()
 
     def attach_validator(self, validator):
@@ -186,15 +193,46 @@ class ActivationDialog(MessageBoxBase):
             InfoBar.warning("提示", "请输入激活码", duration=2500, parent=self,
                             position=InfoBarPosition.BOTTOM)
             return
+        if self._activating:
+            return
 
-        result = activate(code)
+        # 激活含在线验证（最长等 5 秒），放后台线程执行，UI 保持响应
+        self._activating = True
+        self.yesButton.setEnabled(False)
+        self.status_label.setText("⏳ 正在验证激活码…")
+        self.status_label.setStyleSheet("color: gray;")
+        self._activate_done = False
+        self._activate_result = None
+
+        def _work():
+            try:
+                self._activate_result = activate(code)
+            except Exception as e:  # 后台线程兜底，保证 UI 一定能收到结果
+                info = ActivationInfo()
+                info.status = ActivationStatus.INVALID
+                info.message = f"激活异常: {e}"
+                self._activate_result = info
+            self._activate_done = True
+
+        threading.Thread(target=_work, daemon=True).start()
+        self._activate_timer = QTimer(self)
+        self._activate_timer.timeout.connect(self._poll_activate)
+        self._activate_timer.start(200)
+
+    def _poll_activate(self):
+        """轮询后台激活线程，完成后在 UI 线程刷新结果"""
+        if not self._activate_done:
+            return
+        self._activate_timer.stop()
+        self._activating = False
+        self.yesButton.setEnabled(True)
+        result = self._activate_result
+        self._refresh_status()
         if result.is_activated:
-            self._refresh_status()
             InfoBar.success("激活成功", result.message, duration=4000, parent=self.window(),
                             position=InfoBarPosition.BOTTOM)
             self.accept()
         else:
-            self._refresh_status()
             InfoBar.error("激活失败", result.message, duration=4000, parent=self,
                           position=InfoBarPosition.BOTTOM)
 

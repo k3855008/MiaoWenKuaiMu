@@ -3,9 +3,10 @@
 统一 Agent Loop 中的 JSON 提取、修复逻辑，避免重复代码。
 """
 
-import json_repair
 import re
 from typing import Any
+
+import json_repair
 
 
 def extract_json(text: str) -> Any:

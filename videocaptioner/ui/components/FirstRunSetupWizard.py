@@ -35,8 +35,8 @@ from videocaptioner.core.entities import (
     LLMServiceEnum,
     SubtitleLayoutEnum,
     SubtitleRenderModeEnum,
-    TranslatorServiceEnum,
     TranscribeModelEnum,
+    TranslatorServiceEnum,
     VideoQualityEnum,
 )
 from videocaptioner.core.llm.check_llm import check_llm_connection
@@ -255,8 +255,8 @@ class FirstRunSetupWizard(MessageBoxBase):
         reg_hint.setStyleSheet("color: #919191;")
         reg_row.addWidget(reg_hint, 1)
         reg_link = HyperlinkButton("", "前往注册", parent=self)
-        from PyQt5.QtGui import QDesktopServices
         from PyQt5.QtCore import QUrl
+        from PyQt5.QtGui import QDesktopServices
 
         reg_link.clicked.connect(
             lambda: QDesktopServices.openUrl(QUrl("https://fanyi-api.baidu.com/"))
@@ -320,8 +320,6 @@ class FirstRunSetupWizard(MessageBoxBase):
         ollama_layout.addLayout(ollama_test_row)
 
         self.ollama_download_link = HyperlinkButton("", "前往下载 Ollama", parent=self)
-        from PyQt5.QtCore import QUrl
-        from PyQt5.QtGui import QDesktopServices
 
         self.ollama_download_link.clicked.connect(
             lambda: QDesktopServices.openUrl(QUrl(OLLAMA_DOWNLOAD_URL))

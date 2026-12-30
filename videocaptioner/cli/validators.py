@@ -145,9 +145,10 @@ def validate_whisper_cpp() -> bool:
     if not any(shutil.which(n) for n in names):
         # Also check project's bin directory
         try:
-            from videocaptioner.config import BIN_PATH
             # Windows 下二进制带 .exe 后缀，直接拼裸名会漏判 —— 用 glob 兜底
             import glob as _glob
+
+            from videocaptioner.config import BIN_PATH
             found = False
             for n in names:
                 if (BIN_PATH / n).exists() or _glob.glob(str(BIN_PATH / f"{n}.*")):

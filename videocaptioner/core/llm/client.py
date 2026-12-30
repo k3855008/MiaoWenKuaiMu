@@ -2,8 +2,13 @@
 
 import os
 import threading
-from typing import Any, List, Optional, Tuple
+from typing import TYPE_CHECKING, Any, List, Optional, Tuple
 from urllib.parse import urlparse, urlunparse
+
+if TYPE_CHECKING:
+    # openai SDK 顶层 import 耗时约 0.6s，运行期延迟加载（见下），
+    # 类型标注仅在静态检查时需要
+    from openai import OpenAI  # noqa: F401
 
 # openai SDK 延迟导入：其顶层 import 耗时约 0.6s，且位于启动导入链上
 # （config→translate→asr→whisper_api→本模块），延迟后主窗口能提前 ~0.6s 显示。

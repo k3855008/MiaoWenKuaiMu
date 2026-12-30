@@ -9,7 +9,7 @@ from typing import Callable, List, Optional
 import requests
 
 from videocaptioner.core.entities import SubtitleProcessData
-from videocaptioner.core.translate.base import BaseTranslator, CONNECT_TIMEOUT, logger
+from videocaptioner.core.translate.base import CONNECT_TIMEOUT, BaseTranslator, logger
 from videocaptioner.core.translate.types import BAIDU_LANG_MAP, TargetLanguage
 from videocaptioner.core.utils.cache import generate_cache_key
 

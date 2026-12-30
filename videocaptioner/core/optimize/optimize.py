@@ -3,25 +3,22 @@
 使用LLM优化字幕内容，支持agent loop自动验证和修正。
 """
 
-import weakref
 import difflib
 import re
+import weakref
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Callable, Dict, List, Optional, Tuple, Union
-
-import json_repair
 
 from ..agent_loop import BaseAgentLoop
 from ..asr.asr_data import ASRData, ASRDataSeg
 from ..constants import (
     MAX_AGENT_STEPS,
+    SHORT_TEXT_WORD_LIMIT,
     SIMILARITY_THRESHOLD_LONG,
     SIMILARITY_THRESHOLD_SHORT,
-    SHORT_TEXT_WORD_LIMIT,
     TEMPERATURE_OPTIMIZE,
 )
 from ..entities import SubtitleProcessData
-from ..llm import call_llm
 from ..prompts import get_prompt
 from ..split.alignment import SubtitleAligner
 from ..utils.json_utils import extract_json

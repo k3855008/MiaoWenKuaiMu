@@ -42,7 +42,6 @@ from videocaptioner.ui.components.FasterWhisperSettingWidget import (
     FASTER_WHISPER_PROGRAMS,
     ModelscopeDownloadThread,
     UnzipThread,
-    _get_bin_dir,
     _get_model_dir,
     check_faster_whisper_exists,
 )

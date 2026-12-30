@@ -1,5 +1,5 @@
-import weakref
 import difflib
+import weakref
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import List, Union
 

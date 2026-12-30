@@ -169,7 +169,6 @@ def _show_startup_error(detail: str):
 
 def main():
     import json
-    import traceback
 
     from PyQt5.QtCore import Qt, QTranslator
     from PyQt5.QtWidgets import QApplication, QSplashScreen

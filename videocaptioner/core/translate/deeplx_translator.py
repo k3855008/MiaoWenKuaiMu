@@ -5,7 +5,12 @@ from typing import Callable, List, Optional
 
 import requests
 
-from videocaptioner.core.translate.base import BaseTranslator, CONNECT_TIMEOUT, SubtitleProcessData, logger
+from videocaptioner.core.translate.base import (
+    CONNECT_TIMEOUT,
+    BaseTranslator,
+    SubtitleProcessData,
+    logger,
+)
 from videocaptioner.core.translate.types import TargetLanguage, get_language_code
 from videocaptioner.core.utils.cache import generate_cache_key
 

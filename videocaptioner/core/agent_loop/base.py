@@ -3,13 +3,10 @@
 统一 校验→反馈→重试 流程，消除翻译/优化/断句三处重复代码。
 """
 
-import json_repair
-import re
 from abc import ABC, abstractmethod
-from typing import Any, Dict, List, Tuple, TypeVar, Generic
+from typing import Any, Dict, Generic, List, Tuple, TypeVar
 
 from ..llm import call_llm
-from ..utils.json_utils import extract_json
 
 T_Input = TypeVar('T_Input')
 T_Output = TypeVar('T_Output')

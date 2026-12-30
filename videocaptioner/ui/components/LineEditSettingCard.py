@@ -2,9 +2,9 @@ from typing import Optional
 
 from PyQt5.QtCore import Qt, pyqtSignal
 from PyQt5.QtWidgets import QLineEdit
+from qfluentwidgets import FluentIcon as FIF
 from qfluentwidgets import LineEdit, SettingCard, TransparentToolButton
 from qfluentwidgets.common.config import ConfigItem, qconfig
-from qfluentwidgets import FluentIcon as FIF
 
 
 class LineEditSettingCard(SettingCard):
