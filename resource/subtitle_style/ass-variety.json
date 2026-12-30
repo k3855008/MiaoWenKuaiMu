@@ -1,0 +1,22 @@
+{
+  "name": "variety",
+  "description": "综艺黄字：亮黄主字 + 黑描边，浅色或杂乱背景下最醒目，解说/综艺常用（字体/字号/间距与 default 一致）",
+  "mode": "ass",
+  "font_name": "微软雅黑",
+  "font_size": 42,
+  "primary_color": "#ffe14d",
+  "outline_color": "#000000",
+  "outline_width": 2.0,
+  "bold": true,
+  "spacing": 3.2,
+  "margin_bottom": 18,
+  "dual_line_gap": -15,
+  "secondary": {
+    "font_name": "微软雅黑",
+    "font_size": 32,
+    "color": "#ffffff",
+    "outline_color": "#000000",
+    "outline_width": 2.0,
+    "spacing": 0.8
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "anime",
+  "description": "动漫风：米白主字 + 亮橙描边（字体/字号/间距与 default 一致，仅配色不同）",
+  "mode": "ass",
+  "font_name": "微软雅黑",
+  "font_size": 42,
+  "primary_color": "#fff5f3",
+  "outline_color": "#f58709",
+  "outline_width": 2.0,
+  "bold": true,
+  "spacing": 3.2,
+  "margin_bottom": 18,
+  "dual_line_gap": -15,
+  "secondary": {
+    "font_name": "微软雅黑",
+    "font_size": 32,
+    "color": "#ffffff",
+    "outline_color": "#f58709",
+    "outline_width": 2.0,
+    "spacing": 0.8
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "rose",
+  "description": "短剧玫瑰粉：玫粉主字 + 深色描边，情感/短剧类氛围感强（字体/字号/间距与 default 一致）",
+  "mode": "ass",
+  "font_name": "微软雅黑",
+  "font_size": 42,
+  "primary_color": "#ff6fa8",
+  "outline_color": "#2a0b17",
+  "outline_width": 2.0,
+  "bold": true,
+  "spacing": 3.2,
+  "margin_bottom": 18,
+  "dual_line_gap": -15,
+  "secondary": {
+    "font_name": "微软雅黑",
+    "font_size": 32,
+    "color": "#ffffff",
+    "outline_color": "#000000",
+    "outline_width": 2.0,
+    "spacing": 0.8
+  }
+}

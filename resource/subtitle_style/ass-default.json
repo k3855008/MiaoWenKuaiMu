@@ -1,0 +1,22 @@
+{
+  "name": "default",
+  "description": "",
+  "mode": "ass",
+  "font_name": "微软雅黑",
+  "font_size": 42,
+  "primary_color": "#28f105",
+  "outline_color": "#030303",
+  "outline_width": 1.8,
+  "bold": true,
+  "spacing": 3.2,
+  "margin_bottom": 18,
+  "dual_line_gap": -15,
+  "secondary": {
+    "font_name": "微软雅黑",
+    "font_size": 32,
+    "color": "#ffffff",
+    "outline_color": "#000000",
+    "outline_width": 2.0,
+    "spacing": 0.8
+  }
+}

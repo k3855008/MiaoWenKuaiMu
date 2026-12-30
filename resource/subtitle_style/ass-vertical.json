@@ -1,0 +1,22 @@
+{
+  "name": "vertical",
+  "description": "",
+  "mode": "ass",
+  "font_name": "微软雅黑",
+  "font_size": 32,
+  "primary_color": "#66e0ff",
+  "outline_color": "#001a2b",
+  "outline_width": 2.0,
+  "bold": true,
+  "spacing": 3.2,
+  "margin_bottom": 70,
+  "dual_line_gap": -13,
+  "secondary": {
+    "font_name": "微软雅黑",
+    "font_size": 26,
+    "color": "#ffffff",
+    "outline_color": "#000000",
+    "outline_width": 2.0,
+    "spacing": 0.0
+  }
+}

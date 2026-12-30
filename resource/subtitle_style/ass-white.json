@@ -1,0 +1,22 @@
+{
+  "name": "white",
+  "description": "白色经典：白字黑边，字幕贴底（与 default 同布局），横屏剧集/美剧通用",
+  "mode": "ass",
+  "font_name": "微软雅黑",
+  "font_size": 42,
+  "primary_color": "#ffffff",
+  "outline_color": "#000000",
+  "outline_width": 2.0,
+  "bold": true,
+  "spacing": 3.2,
+  "margin_bottom": 18,
+  "dual_line_gap": -15,
+  "secondary": {
+    "font_name": "微软雅黑",
+    "font_size": 32,
+    "color": "#ffffff",
+    "outline_color": "#000000",
+    "outline_width": 2.0,
+    "spacing": 0.8
+  }
+}
