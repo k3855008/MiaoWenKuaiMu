@@ -136,12 +136,17 @@ class DownloadDialog(MessageBoxBase):
             self.model_combo.addItem(f"{downloaded}{model['label']} ({model['size']})")
 
         # 进度条
+        # 容器常驻占位（固定高度），进度条本体只在下载时可见，布局永不变化
         self.progress_bar = ProgressBar()
-        self.progress_bar.hide()
+        self.progress_bar.setVisible(False)
+        self._bar_container = QWidget(self)
+        bar_layout = QVBoxLayout(self._bar_container)
+        bar_layout.setContentsMargins(0, 0, 0, 0)
+        bar_layout.addWidget(self.progress_bar)
+        self._bar_container.setFixedHeight(self.progress_bar.height())
 
         # 进度标签
         self.progress_label = BodyLabel()
-        self.progress_label.hide()
 
         # 下载按钮
         self.download_button = PushButton(self.tr("下载"), self)
@@ -150,7 +155,7 @@ class DownloadDialog(MessageBoxBase):
         # 添加到布局
         self.viewLayout.addWidget(self.titleLabel)
         self.viewLayout.addWidget(self.model_combo)
-        self.viewLayout.addWidget(self.progress_bar)
+        self.viewLayout.addWidget(self._bar_container)
         self.viewLayout.addWidget(self.progress_label)
         self.viewLayout.addWidget(self.download_button)
         # 设置间距
@@ -175,8 +180,9 @@ class DownloadDialog(MessageBoxBase):
             )
             return
 
-        self.progress_bar.show()
-        self.progress_label.show()
+        self.progress_bar.setValue(0)
+        self.progress_bar.setVisible(True)
+        self.progress_label.setText("")
         self.download_button.setEnabled(False)
 
         self.download_thread = FileDownloadThread(model["mirrorLink"], save_path)
@@ -197,6 +203,7 @@ class DownloadDialog(MessageBoxBase):
             duration=3000,
         )
         self.download_button.setEnabled(True)
+        self.progress_bar.setVisible(False)
         self.progress_label.setText(self.tr("下载完成"))
 
     def download_error(self, error):
@@ -207,7 +214,8 @@ class DownloadDialog(MessageBoxBase):
             duration=5000,
         )
         self.download_button.setEnabled(True)
-        self.progress_label.hide()
+        self.progress_bar.setVisible(False)
+        self.progress_label.setText("")
 
     def reject(self):
         if self.download_thread and self.download_thread.isRunning():
@@ -341,12 +349,17 @@ class WhisperCppDownloadDialog(MessageBoxBase):
 
     def _setup_progress_section(self, layout):
         """设置进度显示部分UI"""
+        # 容器常驻占位（固定高度），进度条只在下载时可见，布局永不变化
         self.progress_bar = ProgressBar(self)
+        self.progress_bar.setVisible(False)
+        self._bar_container = QWidget(self)
+        bar_layout = QVBoxLayout(self._bar_container)
+        bar_layout.setContentsMargins(0, 0, 0, 0)
+        bar_layout.addWidget(self.progress_bar)
+        self._bar_container.setFixedHeight(self.progress_bar.height())
         self.progress_label = BodyLabel("", self)
-        self.progress_bar.hide()
-        self.progress_label.hide()
 
-        layout.addWidget(self.progress_bar)
+        layout.addWidget(self._bar_container)
         layout.addWidget(self.progress_label)
 
     def _populate_model_table(self):
@@ -410,8 +423,8 @@ class WhisperCppDownloadDialog(MessageBoxBase):
         self._set_all_download_buttons_enabled(False)
 
         model = WHISPER_CPP_MODELS[row]
-        self.progress_bar.show()
-        self.progress_label.show()
+        self.progress_bar.setValue(0)
+        self.progress_bar.setVisible(True)
         self.progress_label.setText(self.tr(f"正在下载 {model['label']} 模型..."))
 
         # 禁用当前行的下载按钮
@@ -481,8 +494,8 @@ class WhisperCppDownloadDialog(MessageBoxBase):
                 duration=3000,
                 parent=self,
             )
-            self.progress_bar.hide()
-            self.progress_label.hide()
+            self.progress_bar.setVisible(False)
+            self.progress_label.setText("")
 
         def _on_model_download_error(error):
             WhisperCppDownloadDialog.is_downloading = False
@@ -491,8 +504,8 @@ class WhisperCppDownloadDialog(MessageBoxBase):
                 download_btn.setEnabled(True)
 
             InfoBar.error(self.tr("下载失败"), str(error), duration=3000, parent=self)
-            self.progress_bar.hide()
-            self.progress_label.hide()
+            self.progress_bar.setVisible(False)
+            self.progress_label.setText("")
 
         self.model_download_thread = FileDownloadThread(
             model["mirrorLink"], os.path.join(MODEL_PATH, model["value"])

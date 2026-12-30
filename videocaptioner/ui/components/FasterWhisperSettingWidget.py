@@ -3,7 +3,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from PyQt5.QtCore import Qt, QThread, pyqtSignal
+from PyQt5.QtCore import Qt, QThread, QTimer, pyqtSignal
 from PyQt5.QtGui import QShowEvent
 from PyQt5.QtWidgets import (
     QHBoxLayout,
@@ -400,6 +400,7 @@ class FasterWhisperDownloadDialog(MessageBoxBase):
                 self.tr("✗ 未找到 Faster Whisper 程序，请下载程序或更改程序位置")
             )
             self.bin_status_label.setStyleSheet("color: #ff6b6b;")
+        self._sync_widget_height()
 
     def _update_model_status(self):
         """更新模型目录加载状态提示(绿色正常/红色异常)"""
@@ -419,6 +420,7 @@ class FasterWhisperDownloadDialog(MessageBoxBase):
                 self.tr("✗ 未检测到已下载模型，请下载模型或更改模型位置")
             )
             self.model_status_label.setStyleSheet("color: #ff6b6b;")
+        self._sync_widget_height()
 
     def _choose_bin_dir(self):
         """选择 Faster Whisper 程序存放位置（可复用旧版本已下载的程序）"""
@@ -540,13 +542,35 @@ class FasterWhisperDownloadDialog(MessageBoxBase):
 
     def _setup_progress_section(self, layout):
         """设置进度显示部分UI"""
+        # 进度区常驻占位：容器固定高度，布局永不变化。
+        # - 若动态 show()/hide() 进度条本体，MessageBoxBase 打开时已按旧内容定
+        #   尺寸，新出现的控件会叠印在模型表格上（下载文字与表格行重叠无法阅读）；
+        # - 若进度条一直可见，空闲时又会显示一条白色轨道。
+        # 折中：容器永远占 4px 位，进度条只在下载时可见，布局尺寸始终不变。
         self.progress_bar = ProgressBar(self)
+        self.progress_bar.setVisible(False)
+        self._bar_container = QWidget(self)
+        bar_layout = QVBoxLayout(self._bar_container)
+        bar_layout.setContentsMargins(0, 0, 0, 0)
+        bar_layout.addWidget(self.progress_bar)
+        self._bar_container.setFixedHeight(self.progress_bar.height())
         self.progress_label = BodyLabel("", self)
-        self.progress_bar.hide()
-        self.progress_label.hide()
-
-        layout.addWidget(self.progress_bar)
+        layout.addWidget(self._bar_container)
         layout.addWidget(self.progress_label)
+
+    def _sync_widget_height(self):
+        """让弹窗高度始终匹配内容高度。
+
+        红字/绿字提示、程序区行数会随状态增减 1~2 行，而弹窗高度不会自动
+        跟随 —— 内容变多时底部进度行被挤出弹窗、叠印在表格行上。
+        每次内容变化后调用本方法，高度随 sizeHint 重设，根治溢出。
+        """
+        self.widget.setFixedHeight(max(self.widget.sizeHint().height(), 360))
+
+    def showEvent(self, e):
+        super().showEvent(e)
+        # 布局激活后再校准一次高度（此刻各标签文字已就位）
+        QTimer.singleShot(0, self._sync_widget_height)
 
     def _populate_model_table(self):
         """填充模型表格数据"""
@@ -657,8 +681,9 @@ class FasterWhisperDownloadDialog(MessageBoxBase):
             self.program_combo.setEnabled(True)
             return
 
-        self.progress_bar.show()
-        self.progress_label.show()
+        self.progress_bar.setValue(0)
+        self.progress_bar.setVisible(True)
+        self.progress_label.setText("")
         self.program_download_btn.setEnabled(False)
         self.program_combo.setEnabled(False)
 
@@ -712,8 +737,8 @@ class FasterWhisperDownloadDialog(MessageBoxBase):
         self._set_all_download_buttons_enabled(True)
         self.program_download_btn.setEnabled(True)
         self.program_combo.setEnabled(True)
-        self.progress_bar.hide()
-        self.progress_label.hide()
+        self.progress_bar.setVisible(False)
+        self.progress_label.setText("")
 
     def _on_dialog_reject(self):
         """对话框关闭的资源清理。
@@ -748,8 +773,8 @@ class FasterWhisperDownloadDialog(MessageBoxBase):
         self._set_all_download_buttons_enabled(False)
 
         model = FASTER_WHISPER_MODELS[row]
-        self.progress_bar.show()
-        self.progress_label.show()
+        self.progress_bar.setValue(0)
+        self.progress_bar.setVisible(True)
         self.progress_label.setText(self.tr(f"正在下载 {model['label']} 模型..."))
 
         # 禁用当前行的下载按钮
@@ -795,8 +820,8 @@ class FasterWhisperDownloadDialog(MessageBoxBase):
                 duration=3000,
                 parent=self,
             )
-            self.progress_bar.hide()
-            self.progress_label.hide()
+            self.progress_bar.setVisible(False)
+            self.progress_label.setText("")
 
         def _on_model_download_error(error):
             FasterWhisperDownloadDialog.is_downloading = False
@@ -805,8 +830,8 @@ class FasterWhisperDownloadDialog(MessageBoxBase):
                 download_btn.setEnabled(True)
 
             InfoBar.error(self.tr("下载失败"), str(error), duration=3000, parent=self)
-            self.progress_bar.hide()
-            self.progress_label.hide()
+            self.progress_bar.setVisible(False)
+            self.progress_label.setText("")
 
         self.model_download_thread.progress.connect(_on_model_download_progress)
         self.model_download_thread.download_finished.connect(_on_model_download_finished)
@@ -898,8 +923,8 @@ class FasterWhisperDownloadDialog(MessageBoxBase):
         """清理安装状态"""
         FasterWhisperDownloadDialog.is_downloading = False
         self._set_all_download_buttons_enabled(True)
-        self.progress_bar.hide()
-        self.progress_label.hide()
+        self.progress_bar.setVisible(False)
+        self.progress_label.setText("")
 
 
 class FasterWhisperSettingWidget(QWidget):

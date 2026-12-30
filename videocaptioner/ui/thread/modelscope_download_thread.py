@@ -2,11 +2,22 @@ import io
 import logging
 import sys
 import threading
+import time
 from typing import Callable
 
 from modelscope.hub.callback import ProgressCallback
 from modelscope.hub.snapshot_download import snapshot_download
 from PyQt5.QtCore import QThread, pyqtSignal
+
+
+def _format_size(bytes_size: float) -> str:
+    """格式化文件大小（与 file_download_thread.RequestsDownloader 一致）"""
+    size = float(bytes_size)
+    for unit in ("B", "KB", "MB", "GB"):
+        if size < 1024:
+            return f"{size:.1f}{unit}"
+        size /= 1024
+    return f"{size:.1f}TB"
 
 
 class SuppressOutput:
@@ -52,12 +63,26 @@ def create_progress_callback_class(
         def __init__(self, filename: str, file_size: int):
             super().__init__(filename, file_size)
             self.downloaded = 0
+            # 网速：0.5s 滑动窗口采样，数字稳定不乱跳
+            self._last_time = time.perf_counter()
+            self._last_bytes = 0
+            self._speed_text = "计算中..."
 
         def update(self, size: int):
             self.downloaded += size
+            now = time.perf_counter()
+            if now - self._last_time >= 0.5:
+                rate = (self.downloaded - self._last_bytes) / (now - self._last_time)
+                self._speed_text = f"{_format_size(rate)}/s"
+                self._last_time, self._last_bytes = now, self.downloaded
             if self.file_size > 0:
                 percentage = min(int(self.downloaded * 100 / self.file_size), 99)
-                progress_callback(percentage, f"{self.filename}: {percentage}%")
+                progress_callback(
+                    percentage,
+                    f"{self.filename}: "
+                    f"{_format_size(self.downloaded)} / {_format_size(self.file_size)}"
+                    f" · {self._speed_text}",
+                )
 
         def end(self):
             pass

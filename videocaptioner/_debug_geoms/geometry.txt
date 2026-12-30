@@ -1,0 +1,9 @@
+time=1798634098.7934475
+widget.size=600x846
+model_table: y=388..693 h=305 visible=True w=550
+_bar_container: y=705..709 h=4 visible=True w=550
+progress_bar: y=705..709 h=4 visible=True w=550
+progress_label: y=721..740 h=19 visible=True w=550
+buttonGroup: y=764..845 h=81 visible=True w=598
+widget.sizeHint.h=846
+viewLayout[0]: QVBoxLayout hint_h=715

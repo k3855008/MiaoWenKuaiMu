@@ -114,7 +114,7 @@ def export(target: Path, push: bool) -> None:
     _run(["git", "add", "-A"], cwd=target)
     # git 身份只在主仓库局部配置时，新仓库提交会失败 —— 透传主仓库身份（缺省回退）
     name = _run(["git", "config", "user.name"], cwd=ROOT, check=False).strip() or "MiaoWenKuaiMu"
-    email = _run(["git", "config", "user.email"], cwd=ROOT, check=False).strip() or "421217337@qq.com"
+    email = _run(["git", "config", "user.email"], cwd=ROOT, check=False).strip() or "miaowenkuaimu@users.noreply.github.com"
     commit_result = subprocess.run(
         ["git", "-c", f"user.name={name}", "-c", f"user.email={email}",
          "commit", "-m", "开源社区版：基于 VideoCaptioner（GPL-3.0）的修改版", "-q", "--allow-empty"],

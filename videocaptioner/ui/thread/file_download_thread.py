@@ -222,6 +222,10 @@ class RequestsDownloader(BaseDownloader):
             response.raise_for_status()
             total_size = int(response.headers.get("content-length", 0))
             downloaded = 0
+            # 网速：0.5s 滑动窗口采样，数字稳定不乱跳
+            last_time = time.perf_counter()
+            last_bytes = 0
+            speed_text = "计算中..."
 
             self.save_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -232,10 +236,18 @@ class RequestsDownloader(BaseDownloader):
                     f.write(chunk)
                     downloaded += len(chunk)
 
+                    now = time.perf_counter()
+                    if now - last_time >= 0.5:
+                        rate = (downloaded - last_bytes) / (now - last_time)
+                        speed_text = f"{self._format_size(rate)}/s"
+                        last_time, last_bytes = now, downloaded
+
                     if total_size > 0:
                         percent = (downloaded / total_size) * 100
-                        speed = self._format_size(downloaded)
-                        status = f"已下载: {speed} / {self._format_size(total_size)}"
+                        status = (
+                            f"已下载: {self._format_size(downloaded)}"
+                            f" / {self._format_size(total_size)} · {speed_text}"
+                        )
                         self.progress_callback(percent, status)
 
             # 下载完成后重命名（目标已存在时也能覆盖）
